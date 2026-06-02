@@ -1,0 +1,21 @@
+# 默认实验配置。CLI 参数会覆盖此处。
+model: gpt2              # HF 模型名或本地路径
+device: auto             # auto | cuda | mps | cpu
+dtype: float16          # float16 | bfloat16 | float32
+quant: none             # none | bnb-4bit | bnb-8bit
+
+# 延迟基准
+prompt_len: 128          # prefill 长度(token 数)
+gen_len: 64              # decode 生成 token 数
+batch: 1
+warmup: 2                # 计时前的预热轮数
+iters: 3                 # 计时重复轮数(取中位数)
+
+# perplexity
+dataset: wikitext2       # wikitext2 | 其他 datasets 名
+max_samples: 50
+stride: 512
+
+# 输出
+out_dir: results
+seed: 1234

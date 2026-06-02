@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# 结果产物(默认不入库,保留目录)
+results/*
+!results/.gitkeep
+
+# 缓存
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.log
+
+# 模型/数据缓存
+.cache/
+hf_cache/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

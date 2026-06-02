@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-efficiency-bench"
+version = "0.1.0"
+description = "A reproducible benchmark harness for LLM efficiency: latency, throughput, memory, and quality."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Hozier" }]
+keywords = ["llm", "inference", "benchmark", "quantization", "efficiency"]
+
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "accelerate>=0.30",
+    "datasets>=2.18",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "psutil>=5.9",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+# 量化相关(GPU 上按需安装)
+quant = [
+    "bitsandbytes>=0.43",
+]
+
+[project.scripts]
+llmbench = "llmbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
